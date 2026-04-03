@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ТАФ Логистика | Проектная логистика и таможенное оформление</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* CSS Variables */
+        :root {
+            --color-primary: #e65c2f;
+            --color-primary-dark: #c94a1f;
+            --color-dark: #0a2540;
+            --color-dark-bg: #0f212e;
+            --color-text: #1e2933;
+            --color-text-light: #4a5b6e;
+            --color-gray-light: #f9fafb;
+            --color-border: #eef2f4;
+            --color-input-border: #cfdfe8;
+            --color-hero-gradient-start: #0c2e3e;
+            --color-hero-gradient-end: #102b38;
+            --color-white: #ffffff;
+            --color-white-soft: #cbdae3;
+            --color-overlay: rgba(0,0,0,0.5);
+            --color-stats-bg: rgba(255,255,255,0.08);
+            --color-stats-border: rgba(255,255,255,0.15);
+            --color-badge-bg: rgba(230,92,47,0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-white);
+            color: var(--color-text);
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            overflow-y: overlay;
+        }
+
+        /* Фикс для скроллбара */
+        body.menu-open {
+            overflow: hidden;
+            padding-right: var(--scrollbar-width, 0px);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--color-text-light);
+            max-width: 720px;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 40px;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            box-shadow: 0 4px 8px rgba(230, 92, 47, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(230, 92, 47, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--color-white);
+            color: var(--color-white);
+        }
+
+        .btn-outline:hover {
+            background: var(--color-white);
+            color: var(--color-primary);
+            transform: translateY(-3px);
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            background: var(--color-white);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            z-index: 100;
+            padding: 16px 0;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.6rem;
+            letter-spacing: -0.02em;
+            color: var(--color-dark);
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .logo span {
+            color: var(--color-primary);
+        }
+
+        .header-phone {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--color-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .header-phone:hover {
+            color: var(--color-primary);
+        }
+
+        .header-calc-btn {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            padding: 8px 20px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .header-calc-btn:hover {
+            background-color: var(--color-primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Гамбургер — всегда виден */
+        .burger {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            margin-left: 20px;
+            transition: all 0.2s;
+        }
+
+        .burger span {
+            width: 25px;
+            height: 3px;
+            background: var(--color-dark);
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border-radius: 3px;
+        }
+
+        .burger:hover span {
+            background: var(--color-primary);
+        }
+
+        /* Анимация гамбургера при открытии */
+        .burger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        .burger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .burger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 320px;
+            height: 100%;
+            background: var(--color-white);
+            box-shadow: 2px 0 30px rgba(0,0,0,0.15);
+            z-index: 200;
+            padding: 80px 32px 32px;
+            transition: left 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu a {
+            display: block;
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--color-text);
+            padding: 14px 0;
+            border-bottom: 1px solid var(--color-border);
+            transition: color 0.25s ease;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--color-primary);
+        }
+
+        .mobile-menu .mobile-phone {
+            margin-top: 24px;
+            background: var(--color-primary);
+            color: var(--color-white);
+            padding: 14px;
+            border-radius: 40px;
+            text-align: center;
+            border: none;
+        }
+
+        .mobile-menu .mobile-phone:hover {
+            color: var(--color-white);
+            background: var(--color-primary-dark);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--color-overlay);
+            z-index: 150;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .close-menu {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--color-text);
+            transition: transform 0.2s;
+        }
+
+        .close-menu:hover {
+            transform: scale(1.1);
+            color: var(--color-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(107deg, var(--color-hero-gradient-start) 0%, var(--color-hero-gradient-end) 20%);
+            color: var(--color-white);
+            position: relative;
+            overflow: hidden;
+            height: 70vh;
+        }
+
+        .hero-video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .hero .container {
+            position: relative;
+            padding-top: 80px;
+            padding-bottom: 100px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 620px;
+        }
+
+        .hero-badge {
+            background: var(--color-badge-bg);
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 24px;
+            backdrop-filter: blur(2px);
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #e0edf2;
+            margin-bottom: 32px;
+            max-width: 560px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            flex: 0 0 280px;
+            background: var(--color-stats-bg);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 28px 24px;
+            border: 1px solid var(--color-stats-border);
+        }
+
+        .stat-item {
+            margin-bottom: 24px;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--color-primary);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-top: 6px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-light {
+            background-color: var(--color-gray-light);
+        }
+
+        /* About section */
+        .about-text {
+            max-width: 720px;
+            margin-bottom: 32px;
+        }
+        .about-text p {
+            font-size: 1.2rem;
+            color: #2c3e44;
+        }
+        .about-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: space-between;
+        }
+        .about-feature {
+            flex: 1;
+            min-width: 260px;
+            border: 1px solid var(--color-border);
+            padding: 32px 24px;
+            border-radius: 28px;
+        }
+        .about-icon {
+            font-size: 2rem;
+            color: var(--color-primary);
+            margin-bottom: 16px;
+            display: block;
+        }
+        .about-feature h3 {
+            margin-bottom: 12px;
+        }
+
+        /* Новая секция О компании — одинаковой высоты */
+        .company-section {
+            background: var(--color-white);
+        }
+        .company-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: stretch;
+        }
+        .company-info {
+            background: var(--color-gray-light);
+            padding: 40px;
+            border-radius: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .company-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 24px;
+            color: var(--color-dark);
+        }
+        .company-info p {
+            color: var(--color-text-light);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .company-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .company-stat {
+            text-align: center;
+            flex: 1;
+            min-width: 100px;
+        }
+        .company-stat .number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--color-primary);
+        }
+        .company-stat .label {
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+            margin-top: 8px;
+        }
+        .company-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            background: var(--color-gray-light);
+            padding: 40px;
+            border-radius: 32px;
+        }
+        .company-gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 24px;
+            transition: transform 0.3s ease;
+        }
+        .company-gallery img:first-child {
+            grid-column: span 2;
+        }
+        @media (max-width: 800px) {
+            .company-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .company-info, .company-gallery {
+                padding: 24px;
+            }
+        }
+
+        #projects {
+            background: url('map2.png');
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 20px;
+        }
+
+        .service-card {
+            background: var(--color-white);
+            border-radius: 28px;
+            padding: 32px 24px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid var(--color-border);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 40px -16px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.05);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: var(--color-text-light);
+            margin-bottom: 20px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 32px;
+        }
+
+        .project-card {
+            background: var(--color-white);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            padding: 32px 24px;
+            border: 1px solid var(--color-border);
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+        }
+
+        .project-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s ease;
+            border-radius: 24px;
+            margin-bottom: 24px;
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.02);
+        }
+
+        .project-content {
+            padding: 0px;
+        }
+
+        .project-tag {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 8px;
+        }
+
+        .project-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .customs-highlight {
+            background: var(--color-dark);
+            color: var(--color-white);
+            border-radius: 40px;
+            padding: 48px 40px;
+            margin: 40px 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .customs-highlight:hover {
+            transform: scale(1.01);
+        }
+
+        .customs-highlight h3 {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+
+        .customs-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 20px 0 0;
+            list-style: none;
+        }
+
+        .customs-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            background: rgba(255,255,255,0.08);
+            padding: 8px 20px;
+            border-radius: 60px;
+            transition: all 0.2s;
+        }
+
+        .customs-list li:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+        }
+
+        .form-card {
+            background: var(--color-white);
+            border-radius: 32px;
+            padding: 40px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+            border: 1px solid var(--color-border);
+            transition: transform 0.3s ease;
+        }
+
+        .form-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .form-card h2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .form-card p {
+            margin-bottom: 32px;
+            color: var(--color-text-light);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid var(--color-input-border);
+            border-radius: 28px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.25s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(230,92,47,0.2);
+            transform: translateY(-1px);
+        }
+
+        /* Кастомный file input с иконкой */
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        .file-upload-btn {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid var(--color-input-border);
+            border-radius: 28px;
+            background: var(--color-white);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: var(--color-text-light);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.25s ease;
+        }
+        .file-upload-btn i {
+            color: var(--color-primary);
+            font-size: 1.1rem;
+        }
+        .file-upload-btn:hover {
+            border-color: var(--color-primary);
+        }
+        .file-upload input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .file-name {
+            margin-top: 8px;
+            font-size: 0.75rem;
+            color: var(--color-text-light);
+        }
+
+        /* Map section */
+        .map-section {
+            position: relative;
+        }
+        
+        .map-wrapper {
+            position: relative;
+            width: 100%;
+        }
+        
+        .map-wrapper iframe {
+            width: 100%;
+            height: 450px;
+            display: block;
+        }
+        
+        .contact-card {
+            position: absolute;
+            bottom: 80px;
+            left: 20%;
+            background: var(--color-white);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            max-width: 350px;
+            z-index: 10;
+        }
+        
+        .contact-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            color: var(--color-dark);
+        }
+        
+        .contact-card p {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+        }
+        
+        .contact-card i {
+            width: 20px;
+            color: var(--color-primary);
+        }
+        
+        .contact-card a {
+            color: var(--color-text-light);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .contact-card a:hover {
+            color: var(--color-primary);
+        }
+        
+        @media (max-width: 800px) {
+            .contact-card {
+                position: relative;
+                bottom: auto;
+                right: auto;
+                margin: 20px;
+                max-width: calc(100% - 40px);
+            }
+            .map-wrapper iframe {
+                height: 350px;
+            }
+        }
+
+        .map-container {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            margin-top: 80px;
+        }
+
+        .map-container img {
+            width: 100%;
+            display: block;
+            opacity: .6;
+        }
+
+        .point {
+            cursor: pointer;
+            position: absolute;
+            width: 1rem;
+            height: 1rem;
+            background-color: var(--color-primary);
+            border-radius: 50%;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 0 rgba(230, 92, 47, 0.4);
+            animation: pulse 3s infinite;
+        }
+
+        .point:hover {
+            animation: none;
+            transform: translate(-50%, -50%) scale3D(1.4, 1.4, 1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            background-color: var(--color-primary-dark);
+        }
+
+        .venezuela { top: 54%; left: 24%; }
+        .brasil { top: 64%; left: 28%; }
+        .argentina { top: 77%; left: 27%; }
+        .colombia { top: 55%; left: 21%; }
+        .panama { top: 51%; left: 18%; }
+        .mexico { top: 38%; left: 12%; }
+        .usa { top: 26%; left: 17%; }
+        .arabia { top: 40%; left: 53%; }
+        .turquia { top: 31%; left: 57%; }
+        .rusia { top: 16%; left: 67%; }
+        .china { top: 40%; left: 72%; }
+        .japon { top: 34%; left: 86%; }
+        .australia { top: 72%; left: 86%; }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(230, 92, 47, 0.5); }
+            70% { box-shadow: 0 0 0 20px rgba(230, 92, 47, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(230, 92, 47, 0); }
+        }
+
+        .footer {
+            background: var(--color-dark-bg);
+            color: var(--color-white-soft);
+            padding: 48px 0 24px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--color-white);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .footer-col a {
+            display: block;
+            color: var(--color-white-soft);
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: color 0.25s ease;
+        }
+
+        .footer-col a:hover {
+            color: var(--color-primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid #2a3e4b;
+            font-size: 0.85rem;
+        }
+
+        .tnved-tip {
+            background: #f0f4f7;
+            border-radius: 24px;
+            padding: 24px;
+            margin-top: 32px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+
+        .tnved-tip:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .tnved-tip .btn-primary {
+            white-space: nowrap;
+        }
+
+        .tnved-tip i:first-child {
+            color: var(--color-primary);
+            font-size: 1.8rem;
+        }
+
+        .tnved-tip div:first-child {
+            flex: 2;
+        }
+
+        .projects-btn {
+            text-align: center;
+            margin-top: 48px;
+        }
+
+        .projects-btn .btn-outline {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .projects-btn .btn-outline:hover {
+            background: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 28px;
+        }
+
+        .form-note {
+            font-size: 0.75rem;
+            margin-top: 16px;
+            text-align: center;
+        }
+
+        button[type="submit"] {
+            background: var(--color-primary);
+            border: none;
+            color: var(--color-white);
+            font-weight: 700;
+            padding: 14px 32px;
+            border-radius: 40px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        button[type="submit"]:hover {
+            background: var(--color-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(230, 92, 47, 0.3);
+        }
+
+        @media (max-width: 800px) {
+            .container {
+                padding: 0 24px;
+            }
+            .hero .container {
+                flex-direction: column;
+                padding-top: 48px;
+                padding-bottom: 64px;
+            }
+
+            .header-phone {
+                display: none;
+            }
+            
+            .header-calc-btn {
+                display: none;
+            }
+
+            .map-container {
+                margin-top: 64px;
+            }
+
+            .hero {
+                height: 100vh;
+            }
+            .hero-stats {
+                width: 100%;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+            h2 {
+                font-size: 1.6rem;
+            }
+
+            .company-stats {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .company-gallery img {
+                border-radius: 14px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .customs-highlight {
+                padding: 32px 24px;
+            }
+            .section {
+                padding: 56px 0;
+            }
+            .point {
+                width: 0.5rem;
+                height: 0.5rem;
+            }
+            @keyframes pulse {
+                0% { box-shadow: 0 0 0 0 rgba(230, 92, 47, 0.5); }
+                70% { box-shadow: 0 0 0 12px rgba(230, 92, 47, 0); }
+                100% { box-shadow: 0 0 0 0 rgba(230, 92, 47, 0); }
+            }
+
+            .form-footer {
+                align-items: center;
+                justify-content: center;
+            }
+
+            input, select, textarea {
+                border-radius: 8px;
+            }
+
+            .file-upload-btn {
+                border-radius: 8px;
+            }
+
+            .contact-card {
+                position: relative;
+                top: 0;
+                left: 0;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <a href="#" class="logo">ТАФ<span>Логистика</span></a>
+        <div style="display: flex; gap: 20px; align-items: center;">
+            <a href="tel:+74951234567" class="header-phone"><i class="fas fa-phone-alt"></i> +7 (495) 123-45-67</a>
+            <a href="#request-form" class="header-calc-btn scroll-link"><i class="fas fa-truck-ramp-box" style="margin-right: 8px;"></i> Рассчитать</a>
+            <div class="burger" id="burger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+    <div class="close-menu" id="closeMenu">&times;</div>
+    <a href="#about" class="menu-link">Специализация</a>
+    <a href="#services" class="menu-link">Услуги</a>
+    <a href="#projects" class="menu-link">Проекты</a>
+    <a href="#company-detail" class="menu-link">О компании</a>
+    <a href="#contacts" class="menu-link">Контакты</a>
+    <a href="tel:+74951234567" class="mobile-phone"><i class="fas fa-phone-alt"></i> +7 (495) 123-45-67</a>
+</div>
+<div class="overlay" id="overlay"></div>
+
+<main>
+    <section class="hero">
+        <video class="hero-video-bg" autoplay muted loop playsinline>
+            <source src="1.mp4" type="video/mp4">
+        </video>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">Работаем с 1997 года</div>
+                <h1>Перевозка заводов и&nbsp;технологического оборудования под&nbsp;ключ</h1>
+                <p>Полный цикл: от инспекции груза в Европе до таможенного оформления и доставки заказчику.</p>
+                <div class="hero-buttons">
+                    <a href="#request-form" class="btn btn-primary scroll-link"><i class="fas fa-truck-ramp-box"></i> Рассчитать стоимость</a>
+                    <a href="#projects" class="btn btn-outline scroll-link"><i class="fas fa-arrow-right"></i> Наши проекты</a>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2>Надёжный мост между Европой и Россией</h2>
+            <div class="about-text">
+                <p>Специализация — проектный бизнес, перевозка технологического оборудования, производственных линий и заводов в полной комплектации.</p>
+            </div>
+            <div class="about-features">
+                <div class="about-feature">
+                    <i class="fas fa-chalkboard-user about-icon"></i>
+                    <h3>Предварительная инспекция</h3>
+                    <p>Контроль качества груза до отправки и подготовка техники к перевозке.</p>
+                </div>
+                <div class="about-feature">
+                    <i class="fas fa-file-signature about-icon"></i>
+                    <h3>Таможенное сопровождение</h3>
+                    <p>Коды ТН ВЭД, ГТД, CMR, TIR — документы любой сложности.</p>
+                </div>
+                <div class="about-feature">
+                    <i class="fas fa-handshake about-icon"></i>
+                    <h3>Партнёрство без границ</h3>
+                    <p>Работаем с западными компаниями, беспрепятственный ввоз грузов в РФ.</p>
+                </div>
+            </div>
+
+            <div class="map-container" id="map">
+                <img src="map.png" alt="Карта мира">
+                <div class="point venezuela"></div>
+                <div class="point brasil"></div>
+                <div class="point argentina"></div>
+                <div class="point colombia"></div>
+                <div class="point panama"></div>
+                <div class="point mexico"></div>
+                <div class="point usa"></div>
+                <div class="point arabia"></div>
+                <div class="point turquia"></div>
+                <div class="point rusia"></div>
+                <div class="point china"></div>
+                <div class="point japon"></div>
+                <div class="point australia"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section section-light">
+        <div class="container">
+            <h2>Услуги полного цикла</h2>
+            <div class="section-subtitle">Комплексные решения для промышленной логистики и внешнеэкономической деятельности</div>
+            <div class="services-grid">
+                <div class="service-card"><div class="service-icon"><i class="fas fa-industry"></i></div><h3>Проектная логистика</h3><p>Перевозка негабаритного и тяжеловесного оборудования, производственных линий, заводов под ключ.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-passport"></i></div><h3>Таможенное оформление</h3><p>Коды ТН ВЭД, сертификация, ГТД, инвойсы, CMR, TIR. Полное юридическое сопровождение.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-ship"></i></div><h3>Международные перевозки</h3><p>Авто, ж/д, мультимодальные маршруты из Европы, Азии, СНГ. Контроль на каждом этапе.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-shield-alt"></i></div><h3>Страхование грузов</h3><p>Минимизация рисков при транспортировке дорогостоящего оборудования и техники.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+        <div class="container">
+            <h2>Реализованные проекты</h2>
+            <div class="section-subtitle">Сложные задачи, которые мы решили для промышленных лидеров</div>
+            <div class="projects-grid">
+                <div class="project-card"><div class="project-img" style="background-image: url('2.jpeg');"></div><div class="project-content"><div class="project-tag">Проектная логистика</div><h3>Перевозка линии розлива</h3><p>Германия → Калуга. Негабарит, 6 тралов, растаможка за 3 дня.</p></div></div>
+                <div class="project-card"><div class="project-img" style="background-image: url('1.jpg');"></div><div class="project-content"><div class="project-tag">Таможенный брокер</div><h3>Корректировка кодов ТН ВЭД</h3><p>Снижение пошлин на 18% для импорта промышленных роботов.</p></div></div>
+                <div class="project-card"><div class="project-img" style="background-image: url('3.jpg');"></div><div class="project-content"><div class="project-tag">Полный цикл</div><h3>Завод под ключ</h3><p>Сборка и доставка цементного завода из Италии в Уфу. 4200 тонн оборудования.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Новая секция О компании с твоим текстом - картинки растягиваются по высоте -->
+    <section id="company-detail" class="section company-section">
+        <div class="container">
+            <div class="company-grid">
+                <div class="company-info">
+                    <h3>Транспортно-экспедиторская компания ТАФ Логистика</h3>
+                    <div>
+                        <p>Транспортно-экспедиторская компания ТАФ Логистика является тем надежным звеном, которое связывает западные компании с российским рынком.</p>
+                        <p>Нами создана и многократно опробована уникальная в своем роде система предварительной подготовки и инспекции грузов, их транспортировки, прохождения таможенных барьеров.</p>
+                        <p>Мы предоставляем западным компаниям, имеющим экономические интересы на российском рынке, возможность легально и беспрепятственно ввозить любые разрешенные законодательством грузы и товары, в том числе и комплексы, представляющие собой производства полного цикла.</p>
+                        <p>Для клиентов обеспечиваем бесперебойную систему поставки оборудования и прочих грузов.</p>
+                    </div>
+                    <div class="company-stats">
+                        <div class="company-stat">
+                            <div class="number">27</div>
+                            <div class="label">лет на рынке</div>
+                        </div>
+                        <div class="company-stat">
+                            <div class="number">1000+</div>
+                            <div class="label">реализованных проектов</div>
+                        </div>
+                        <div class="company-stat">
+                            <div class="number">50+</div>
+                            <div class="label">стран присутствия</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="company-gallery">
+                    <img src="4.jpg" alt="Негабаритный груз">
+                    <img src="5.jpg" alt="Завод">
+                    <img src="6.png" alt="Оборудование">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="request-form" class="section section-light">
+        <div class="container">
+            <div class="form-card">
+                <h2>Рассчитать стоимость перевозки</h2>
+                <p>Оставьте параметры груза — наш специалист свяжется с вами в течение 2 часов.</p>
+                <form id="calcForm" action="#" method="post">
+                    <div class="form-row">
+                        <input type="text" placeholder="Ваше имя" required>
+                        <input type="tel" placeholder="Телефон" required>
+                    </div>
+                    <div class="form-row">
+                        <input type="text" placeholder="Маршрут (откуда – куда)" required>
+                        <input type="text" placeholder="Тип груза / оборудование">
+                    </div>
+                    <div class="form-row">
+                        <input type="text" placeholder="Вес (кг) / объём (м³)">
+                        <div class="file-upload">
+                            <label class="file-upload-btn">
+                                <i class="fas fa-paperclip"></i> Прикрепить файл
+                                <input type="file" id="fileInput">
+                            </label>
+                            <div class="file-name" id="fileName"></div>
+                        </div>
+                    </div>
+                    <textarea rows="3" placeholder="Комментарий: негабарит, необходимость таможенного оформления, спецификация..."></textarea>
+                    <div class="form-footer">
+                        <button type="submit" id="submitBtn"><i class="fas fa-paper-plane"></i> Отправить запрос</button>
+                    </div>
+                    <p class="form-note">Нажимая на кнопку, вы соглашаетесь с политикой обработки данных.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <div class="map-section" id="contact">
+        <div class="map-wrapper">
+            <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A676ef4f5c377f95cf9ecbd6a98246c4505e6b45a01a3e3fc0dad0f51e98c79b8&amp;source=constructor" width="100%" height="450" frameborder="0"></iframe>
+            <div class="contact-card">
+                <h4><i class="fas fa-map-marker-alt"></i> Наш офис</h4>
+                <p><i class="fas fa-location-dot"></i> г. Химки, Московская улица, 38А</p>
+                <p><i class="fas fa-subway"></i>м. Планерная</p>
+                <p><i class="fas fa-phone-alt"></i> <a href="tel:+74951234567">+7 (495) 123-45-67</a></p>
+                <p><i class="fas fa-envelope"></i> <a href="mailto:info@taflogistics.ru">info@taflogistics.ru</a></p>
+                <p><i class="fas fa-clock"></i> Пн–Пт: 9:00 – 18:00</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer id="contacts" class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>ТАФ Логистика</h4>
+                <p>Проектная логистика и таможенное оформление сложного оборудования с 1997 года.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <a href="tel:+74951234567"><i class="fas fa-phone-alt"></i> +7 (495) 123-45-67</a>
+                <a href="mailto:info@taflogistics.ru"><i class="fas fa-envelope"></i> info@taflogistics.ru</a>
+                <a href="#"><i class="fas fa-map-marker-alt"></i> г. Химки, Московская улица, 38А</a>
+                <a href="#"><i class="fas fa-subway"></i> м. Планерная</a>
+            </div>
+            <div class="footer-col">
+                <h4>Разделы</h4>
+                <a href="#about">Специализация</a>
+                <a href="#services">Услуги</a>
+                <a href="#projects">Проекты</a>
+                <a href="#company-detail">О компании</a>
+                <a href="#contact">Контакты</a>
+                
+            </div>
+        </div>
+        <div class="copyright">© 2026 ООО «ТАФ Логистика». Все права защищены. Перевозка заводов и технологического оборудования.</div>
+    </div>
+</footer>
+
+<script>
+    // Получаем ширину скроллбара
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.style.setProperty('--scrollbar-width', scrollbarWidth + 'px');
+
+    const form = document.getElementById('calcForm');
+    if(form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Спасибо! Ваша заявка принята. Менеджер свяжется с вами в ближайшее время.');
+            form.reset();
+            document.getElementById('fileName').innerText = '';
+        });
+    }
+
+    // Отображение имени выбранного файла
+    const fileInput = document.getElementById('fileInput');
+    const fileNameSpan = document.getElementById('fileName');
+    if(fileInput) {
+        fileInput.addEventListener('change', function(e) {
+            if(e.target.files.length > 0) {
+                fileNameSpan.innerText = e.target.files[0].name;
+            } else {
+                fileNameSpan.innerText = '';
+            }
+        });
+    }
+
+    // Гамбургер меню с плавной анимацией
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const overlay = document.getElementById('overlay');
+    const closeMenu = document.getElementById('closeMenu');
+
+    function closeMenuFunc() {
+        mobileMenu.classList.remove('active');
+        overlay.classList.remove('active');
+        burger.classList.remove('active');
+        document.body.classList.remove('menu-open');
+    }
+
+    function openMenu() {
+        mobileMenu.classList.add('active');
+        overlay.classList.add('active');
+        burger.classList.add('active');
+        document.body.classList.add('menu-open');
+    }
+
+    burger.addEventListener('click', openMenu);
+    closeMenu.addEventListener('click', closeMenuFunc);
+    overlay.addEventListener('click', closeMenuFunc);
+
+    // Плавный скролл для всех кнопок
+    const scrollLinks = document.querySelectorAll('.scroll-link, .menu-link, .btn-primary, .btn-outline, .header-calc-btn');
+    scrollLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href && href.startsWith('#')) {
+                e.preventDefault();
+                const targetId = href;
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    if (this.classList.contains('menu-link')) {
+                        closeMenuFunc();
+                        setTimeout(() => {
+                            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }, 300);
+                    } else {
+                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
